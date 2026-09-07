@@ -1,4 +1,3 @@
-// Package valuation includes all calculation methods to support calculate the Intrisic Valuations for companies.
 package valuation
 
 import (

@@ -30,6 +30,7 @@ func Map(income []IncomeStatement, balance []BalanceStatement, cash []CashFlowSt
 		data.EBITDA += income[i].EBITDA
 		data.InterestExpense += income[i].InterestExp
 		data.EPS += income[i].EPS
+		data.Dividend += cash[i].Dividend / profile[0].SharesOutstanding
 	}
 
 	return data

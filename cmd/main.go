@@ -1,18 +1,48 @@
 package main
 
 import (
+	"context"
+	"encoding/json"
 	"flag"
+	"fmt"
 	"log"
+	"os"
+
+	"git.sr.ht/~laruibasar/stock-agent/internal/agent"
+	"git.sr.ht/~laruibasar/stock-agent/internal/fetcher/fmp"
 )
 
 func main() {
-	ticker := flag.String("ticker", "", "The ticker for the stock to perform the analysis. By default will search GOOG (Alphabet Class A stock).")
-	margin := flag.Float64("margin", 0.30, "The safety margin to consider when performing the analysis on the stock intrisic value.")
+	ticker := flag.String("ticker", "", "The ticker for the stock to perform the analysis.")
 	flag.Parse()
 
 	if *ticker == "" {
 		log.Fatal("Ticker is required")
 	}
 
-	log.Default().Printf("Run stock agent to calculate the intrisic value for stock: %v, with safety margin: %.2f\n", *ticker, *margin)
+	ctx := context.Background()
+
+	fmpApikey := os.Getenv("FMP_API_KEY")
+	if fmpApikey == "" {
+		log.Fatalln("failed to load FMP_APY_KEY from environment")
+	}
+
+	fmpFetcher := fmp.NewFetcher(fmpApikey)
+
+	agent := agent.NewAgent(fmpFetcher)
+
+	analysis, err := agent.RunAnalysis(ctx, *ticker)
+	if err != nil {
+		log.Fatalf("failed to run stock agent for %s: %s", *ticker, err.Error())
+	}
+
+	pretty, err := json.MarshalIndent(&analysis, "", "\t")
+	if err != nil {
+		fmt.Println(err.Error())
+		fmt.Printf("failed to parse analysis. Dump: %#v", analysis)
+
+		return
+	}
+
+	fmt.Printf("%s", pretty)
 }

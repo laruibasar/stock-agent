@@ -28,7 +28,7 @@ type AnalysisResult struct {
 	Health       FinancialMetrics
 }
 
-func AnalysisValue(
+func RunAnalysis(
 	dcfInput DCFInput,
 	grahamInput GrahamInput,
 	ddmInput DDMInput,

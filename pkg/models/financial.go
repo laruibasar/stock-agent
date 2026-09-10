@@ -13,6 +13,7 @@ type FinancialData struct {
 	EBITDA          float64 `json:"ebitda"`
 	InterestExpense float64 `json:"interest_expense"`
 	EPS             float64 `json:"eps"`
+	Dividend        float64 `json:"dividend"`
 
 	// Balance data.
 	TotalDebt       float64 `json:"total_debt"`

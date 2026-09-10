@@ -23,7 +23,7 @@ type CashFlowStatement struct {
 	Date              string  `json:"date"`
 	CapitalExp        float64 `json:"capitalExpenditure"`
 	FreeCashFlow      float64 `json:"freeCashFlow"`
-	NetDividend       float64 `json:"netDividendPaid"`
+	Dividend          float64 `json:"commonDividendPaid"`
 	OperatingCashFlow float64 `json:"operatingCashFlow"`
 }
 

@@ -18,7 +18,7 @@ type DCFOpts struct {
 
 type DCFOutput struct {
 	GrowthRate      float64
-	EntrepriseValue float64
+	EnterpriseValue float64
 	EquityValue     float64
 	ShareValue      float64
 }
@@ -31,15 +31,15 @@ func CalculateDCF(info DCFInput, opts DCFOpts) DCFOutput {
 	_, pvTerminalValue := calculateTerminalValue(fcf, opts.GrowthTerminalRate, opts.DiscountRate)
 
 	// 3. Entreprise valuation and equity.
-	entrepriseValue := calculateEnterpriseValue(pvFCF, pvTerminalValue)
+	enterpriseValue := calculateEnterpriseValue(pvFCF, pvTerminalValue)
 
-	equityValue := calculateEquityValue(entrepriseValue, info.NetDebt)
+	equityValue := calculateEquityValue(enterpriseValue, info.NetDebt)
 
 	shareValue := calculateEquityPerShare(equityValue, info.Shares)
 
 	return DCFOutput{
 		GrowthRate:      opts.GrowthRate,
-		EntrepriseValue: entrepriseValue,
+		EnterpriseValue: enterpriseValue,
 		EquityValue:     equityValue,
 		ShareValue:      shareValue,
 	}

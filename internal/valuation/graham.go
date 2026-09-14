@@ -31,8 +31,8 @@ func CalculateGraham(input GrahamInput, opts GrahamOpts) GrahamOutput {
 	revised := calculateRevised(input.EPS, opts.GrowthRate, opts.Yield)
 
 	return GrahamOutput{
-		classic,
-		revised,
+		Value:       classic,
+		GrowthValue: revised,
 	}
 }
 

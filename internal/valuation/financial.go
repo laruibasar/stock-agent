@@ -44,9 +44,9 @@ func CheckFinancial(input FinancialInput) FinancialMetrics {
 	}
 
 	// Health chech.
-	metrics.IsHealthy = metrics.ROIC > 0.10 &&
-		metrics.InterestCoverage >= 4.0 &&
-		metrics.NetDebtToEBITDA <= 3.0 &&
+	metrics.IsHealthy = metrics.ROIC > 0.1 &&
+		metrics.InterestCoverage >= 4 &&
+		metrics.NetDebtToEBITDA <= 3 &&
 		metrics.FCFConversion >= 0.75
 
 	return metrics

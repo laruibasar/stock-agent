@@ -3,10 +3,16 @@ package fmp
 import "git.sr.ht/~laruibasar/stock-agent/pkg/models"
 
 // Map maps the data received from financial modelling prep into the internal agent model.
-func Map(income []IncomeStatement, balance []BalanceStatement, cash []CashFlowStatement, profile []CompanyProfile) *models.FinancialData {
+func Map(
+	income []IncomeStatement,
+	balance []BalanceStatement,
+	cash []CashFlowStatement,
+	profile []CompanyProfile,
+	shares []ShareFloat,
+) *models.FinancialData {
 	bvps := calcBookValuePerShare(
 		balance[0].TotalStockholdersEquity,
-		profile[0].SharesOutstanding,
+		shares[0].OutstandingShares,
 		balance[0].TotalAssets,
 		balance[0].TotalLiabilities,
 	)
@@ -14,7 +20,7 @@ func Map(income []IncomeStatement, balance []BalanceStatement, cash []CashFlowSt
 	data := &models.FinancialData{
 		Ticker:            profile[0].Ticker,
 		Price:             profile[0].Price,
-		SharesOutstanding: profile[0].SharesOutstanding,
+		SharesOutstanding: shares[0].OutstandingShares,
 		// Balance data.
 		TotalDebt:       balance[0].TotalDebt,
 		Cash:            balance[0].CashAndEquiv,
@@ -30,7 +36,7 @@ func Map(income []IncomeStatement, balance []BalanceStatement, cash []CashFlowSt
 		data.EBITDA += income[i].EBITDA
 		data.InterestExpense += income[i].InterestExp
 		data.EPS += income[i].EPS
-		data.Dividend += cash[i].Dividend / profile[0].SharesOutstanding
+		data.Dividend += cash[i].Dividend / shares[0].OutstandingShares
 	}
 
 	return data

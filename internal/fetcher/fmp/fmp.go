@@ -12,7 +12,7 @@ import (
 	"git.sr.ht/~laruibasar/stock-agent/pkg/models"
 )
 
-const calls = 4
+const calls = 5
 
 // fmpFetcher implements the call to Financial Modeling Prep API.
 // This is one of the financial data provider that can be used.
@@ -45,8 +45,9 @@ func (f *fpmFetcher) FetchData(ctx context.Context, ticker string) (*models.Fina
 		balanceStmts []BalanceStatement
 		cashFlows    []CashFlowStatement
 		profile      []CompanyProfile
+		shares       []ShareFloat
 
-		errIncome, errBalance, errCash, errProfile error
+		errIncome, errBalance, errCash, errProfile, errShares error
 	)
 
 	wg.Add(calls)
@@ -79,18 +80,26 @@ func (f *fpmFetcher) FetchData(ctx context.Context, ticker string) (*models.Fina
 		errProfile = fetcher.Fetch(ctx, f.httpClient, url, http.MethodGet, &profile)
 	}()
 
+	// 5. Fetch shares info.
+	go func() {
+		defer wg.Done()
+		url := fmt.Sprintf("%s/shares-float?symbol=%s&apikey=%s", f.baseURL, ticker, f.apiKey)
+		errShares = fetcher.Fetch(ctx, f.httpClient, url, http.MethodGet, &shares)
+	}()
+
 	wg.Wait()
 
-	if err := fetcher.HasError(errIncome, errBalance, errCash, errProfile); err != nil {
+	if err := fetcher.HasError(errIncome, errBalance, errCash, errProfile, errShares); err != nil {
 		return nil, fmt.Errorf("fail to fetch data for %s: %w", ticker, err)
 	}
 
 	if len(incomeStmts) < 4 &&
 		len(balanceStmts) == 0 &&
 		len(cashFlows) < 4 &&
-		len(profile) == 0 {
+		len(profile) == 0 &&
+		len(shares) == 0 {
 		return nil, fmt.Errorf("fetch data error for %s", ticker)
 	}
 
-	return Map(incomeStmts, balanceStmts, cashFlows, profile), nil
+	return Map(incomeStmts, balanceStmts, cashFlows, profile, shares), nil
 }

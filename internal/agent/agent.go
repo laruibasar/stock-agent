@@ -27,5 +27,5 @@ func (a *Agenter) RunAnalysis(ctx context.Context, ticker string) (*valuation.An
 
 	analysis := valuation.RunAnalysis(data)
 
-	return &analysis, nil
+	return analysis, nil
 }

@@ -315,10 +315,11 @@ func TestFetchProfile(t *testing.T) {
 			expectedError: nil,
 			expectedResponse: []CompanyProfile{
 				{
-					Ticker:    "AAPL",
-					ISIN:      "US0378331005",
-					MarketCap: 4990029201000,
-					Price:     339.75,
+					Ticker:       "AAPL",
+					ISIN:         "US0378331005",
+					MarketCap:    4990029201000,
+					Price:        339.75,
+					LastDividend: 1.06,
 				},
 			},
 		},

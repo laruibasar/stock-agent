@@ -24,7 +24,7 @@ func main() {
 
 	fmpApikey := os.Getenv("FMP_API_KEY")
 	if fmpApikey == "" {
-		log.Fatalln("failed to load FMP_APY_KEY from environment")
+		log.Fatalln("failed to load FMP_API_KEY from environment")
 	}
 
 	fmpFetcher := fmp.NewFetcher(fmpApikey)

@@ -28,10 +28,11 @@ type CashFlowStatement struct {
 }
 
 type CompanyProfile struct {
-	Ticker    string  `json:"symbol"`
-	ISIN      string  `json:"isin"`
-	MarketCap float64 `json:"marketCap"`
-	Price     float64 `json:"price"`
+	Ticker       string  `json:"symbol"`
+	ISIN         string  `json:"isin"`
+	MarketCap    float64 `json:"marketCap"`
+	Price        float64 `json:"price"`
+	LastDividend float64 `json:"lastDividend"`
 }
 
 type ShareFloat struct {

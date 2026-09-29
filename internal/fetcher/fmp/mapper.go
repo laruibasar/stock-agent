@@ -2,6 +2,8 @@ package fmp
 
 import "git.sr.ht/~laruibasar/stock-agent/pkg/models"
 
+const quarters = 4
+
 // Map maps the data received from financial modelling prep into the internal agent model.
 func Map(
 	income []IncomeStatement,
@@ -27,16 +29,16 @@ func Map(
 		NetDebt:         balance[0].TotalDebt - balance[0].CashAndEquiv,
 		BVPS:            bvps,
 		InvestedCapital: balance[0].TotalStockholdersEquity + balance[0].TotalDebt - balance[0].CashAndEquiv,
+		Dividend:        profile[0].LastDividend,
 	}
 
-	for i := range calls {
+	for i := range quarters {
 		data.FreeCashFlow += cash[i].FreeCashFlow
 		data.NetIncome += income[i].NetIncome
 		data.EBIT += income[i].EBIT
 		data.EBITDA += income[i].EBITDA
 		data.InterestExpense += income[i].InterestExp
 		data.EPS += income[i].EPS
-		data.Dividend += cash[i].Dividend / shares[0].OutstandingShares
 	}
 
 	return data

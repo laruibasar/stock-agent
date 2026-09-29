@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
@@ -13,7 +12,8 @@ import (
 )
 
 func main() {
-	ticker := flag.String("ticker", "", "The ticker for the stock to perform the analysis.")
+	ticker := flag.String("ticker", "", "The ticker for the share to perform the analysis.")
+	margin := flag.Float64("margin", 0.20, "Margin of Safety for the analysis.")
 	flag.Parse()
 
 	if *ticker == "" {
@@ -31,18 +31,10 @@ func main() {
 
 	agent := agent.NewAgent(fmpFetcher)
 
-	analysis, err := agent.RunAnalysis(ctx, *ticker)
+	output, err := agent.RunAnalysis(ctx, *ticker, *margin)
 	if err != nil {
-		log.Fatalf("failed to run stock agent for %s: %s", *ticker, err.Error())
+		log.Fatalf("failed to run agent for %s: %s", *ticker, err.Error())
 	}
 
-	pretty, err := json.MarshalIndent(&analysis, "", "\t")
-	if err != nil {
-		fmt.Println(err.Error())
-		fmt.Printf("failed to parse analysis. Dump: %#v", analysis)
-
-		return
-	}
-
-	fmt.Printf("%s", pretty)
+	fmt.Println(output)
 }

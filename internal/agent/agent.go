@@ -3,6 +3,7 @@ package agent
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 
 	"git.sr.ht/~laruibasar/stock-agent/internal/fetcher"
@@ -19,13 +20,36 @@ func NewAgent(f fetcher.Fetcher) *Agenter {
 	}
 }
 
-func (a *Agenter) RunAnalysis(ctx context.Context, ticker string) (*valuation.AnalysisResult, error) {
+func (a *Agenter) RunAnalysis(ctx context.Context, ticker string, margin float64) (string, error) {
+	// Fetch data.
 	data, err := a.fetch.FetchData(ctx, ticker)
 	if err != nil {
-		return nil, fmt.Errorf("error fetching data for %s: %w", ticker, err)
+		return "", fmt.Errorf("error fetching data for %s: %w", ticker, err)
 	}
 
+	// Calculations.
 	analysis := valuation.RunAnalysis(data)
 
-	return analysis, nil
+	pretty(analysis)
+
+	// Prompt for LLM.
+	userPrompt := BuildLLMContext(data, analysis, margin)
+
+	fmt.Printf("%s", userPrompt)
+
+	// Call LLM.
+
+	return "", nil
+}
+
+func pretty(analysis *valuation.AnalysisResult) {
+	pretty, err := json.MarshalIndent(&analysis, "", "\t")
+	if err != nil {
+		fmt.Println(err.Error())
+		fmt.Printf("failed to parse analysis. Dump: %#v", analysis)
+
+		return
+	}
+
+	fmt.Printf("%s\n", pretty)
 }

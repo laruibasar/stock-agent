@@ -12,11 +12,13 @@ import (
 
 type Agenter struct {
 	fetch fetcher.Fetcher
+	agent LLM
 }
 
-func NewAgent(f fetcher.Fetcher) *Agenter {
+func NewAgent(f fetcher.Fetcher, a LLM) *Agenter {
 	return &Agenter{
 		fetch: f,
+		agent: a,
 	}
 }
 
@@ -38,8 +40,12 @@ func (a *Agenter) RunAnalysis(ctx context.Context, ticker string, margin float64
 	fmt.Printf("%s", userPrompt)
 
 	// Call LLM.
+	request, err := a.agent.Run(ctx, userPrompt)
+	if err != nil {
+		return "", fmt.Errorf("analysis error: %w", err)
+	}
 
-	return "", nil
+	return request, nil
 }
 
 func pretty(analysis *valuation.AnalysisResult) {

@@ -32,7 +32,7 @@ so a setup of `FMP_API_KEY` is needed to be available for the program to run.
 Something like this will execute the program without installing:
 
 ```sh
-FMP_API_KEY= go run cmd/main.go -ticket AAPL -margin 0.20
+FMP_API_KEY= go run cmd/main.go -ticker AAPL -margin 0.20
 ```
 
 For development, in the Makefile, there are some command available, related to 

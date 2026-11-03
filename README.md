@@ -29,10 +29,15 @@ models in the `pkg` folder.
 There are some environment variables required, specially for the API connection,
 so a setup of `FMP_API_KEY` is needed to be available for the program to run.
 
+For the LLM setup, by default only support Gemini as it as a free tier so
+two environment variables are set up:
+- `LLM_API_KEY` - the api key to use in the request
+- `LLM_MODEL` - the model to use in the request, by default it will revert to "gemini-3.5-flash-lite"
+
 Something like this will execute the program without installing:
 
 ```sh
-FMP_API_KEY= go run cmd/main.go -ticker AAPL -margin 0.20
+FMP_API_KEY= LLM_API_KEY= go run cmd/main.go -ticker AAPL -margin 0.20
 ```
 
 For development, in the Makefile, there are some command available, related to 

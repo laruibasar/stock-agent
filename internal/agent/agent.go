@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 
+	decimal "github.com/alpacahq/alpacadecimal"
+
 	"git.sr.ht/~laruibasar/stock-agent/internal/fetcher"
 	"git.sr.ht/~laruibasar/stock-agent/internal/valuation"
 )
@@ -22,7 +24,7 @@ func NewAgent(f fetcher.Fetcher, a LLM) *Agenter {
 	}
 }
 
-func (a *Agenter) RunAnalysis(ctx context.Context, ticker string, margin float64) (string, error) {
+func (a *Agenter) RunAnalysis(ctx context.Context, ticker string, margin decimal.Decimal) (string, error) {
 	// Fetch data.
 	data, err := a.fetch.FetchData(ctx, ticker)
 	if err != nil {

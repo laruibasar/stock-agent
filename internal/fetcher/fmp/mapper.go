@@ -1,6 +1,10 @@
 package fmp
 
-import "git.sr.ht/~laruibasar/stock-agent/pkg/models"
+import (
+	decimal "github.com/alpacahq/alpacadecimal"
+
+	"git.sr.ht/~laruibasar/stock-agent/pkg/models"
+)
 
 const quarters = 4
 
@@ -26,32 +30,32 @@ func Map(
 		// Balance data.
 		TotalDebt:       balance[0].TotalDebt,
 		Cash:            balance[0].CashAndEquiv,
-		NetDebt:         balance[0].TotalDebt - balance[0].CashAndEquiv,
+		NetDebt:         balance[0].TotalDebt.Sub(balance[0].CashAndEquiv),
 		BVPS:            bvps,
-		InvestedCapital: balance[0].TotalStockholdersEquity + balance[0].TotalDebt - balance[0].CashAndEquiv,
+		InvestedCapital: balance[0].TotalStockholdersEquity.Add(balance[0].TotalDebt).Sub(balance[0].CashAndEquiv),
 		Dividend:        profile[0].LastDividend,
 	}
 
 	for i := range quarters {
-		data.FreeCashFlow += cash[i].FreeCashFlow
-		data.NetIncome += income[i].NetIncome
-		data.EBIT += income[i].EBIT
-		data.EBITDA += income[i].EBITDA
-		data.InterestExpense += income[i].InterestExp
-		data.EPS += income[i].EPS
+		data.FreeCashFlow = data.FreeCashFlow.Add(cash[i].FreeCashFlow)
+		data.NetIncome = data.NetIncome.Add(income[i].NetIncome)
+		data.EBIT = data.EBIT.Add(income[i].EBIT)
+		data.EBITDA = data.EBITDA.Add(income[i].EBITDA)
+		data.InterestExpense = data.InterestExpense.Add(income[i].InterestExp)
+		data.EPS = data.EPS.Add(income[i].EPS)
 	}
 
 	return data
 }
 
-func calcBookValuePerShare(equity, shares, assets, liabilities float64) float64 {
-	if equity == 0 {
-		equity = assets - liabilities
+func calcBookValuePerShare(equity, shares, assets, liabilities decimal.Decimal) decimal.Decimal {
+	if equity.IsZero() {
+		equity = assets.Sub(liabilities)
 	}
 
-	var bvps float64
-	if shares > 0 {
-		bvps = equity / shares
+	var bvps decimal.Decimal
+	if shares.GreaterThan(decimal.NewFromInt(0)) {
+		bvps = equity.Div(shares)
 	}
 
 	return bvps

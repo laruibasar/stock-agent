@@ -3,25 +3,25 @@ package valuation
 import (
 	"math"
 	"testing"
+
+	decimal "github.com/alpacahq/alpacadecimal"
 )
 
 func TestMainCalculateDCF(t *testing.T) {
 	tests := []struct {
 		name           string
-		freeCashFlow   float64
-		netDebt        float64
-		shares         float64
+		freeCashFlow   decimal.Decimal
+		netDebt        decimal.Decimal
+		shares         decimal.Decimal
 		expectedResult DCFOutput
 	}{
 		{
 			name:         "DCF for AAPL",
-			freeCashFlow: 98767,
-			netDebt:      45182,
-			shares:       15590,
+			freeCashFlow: decimal.NewFromInt(98767),
+			netDebt:      decimal.NewFromInt(45182),
+			shares:       decimal.NewFromInt(15590),
 			expectedResult: DCFOutput{
-				EnterpriseValue: 1967743,
-				EquityValue:     1922561,
-				ShareValue:      123,
+				ShareValue: decimal.NewFromInt(123),
 			},
 		},
 		{

@@ -1,24 +1,26 @@
 // Package models contains the agent data models to use through different layers.
 package models
 
+import decimal "github.com/alpacahq/alpacadecimal"
+
 type FinancialData struct {
-	Ticker            string  `json:"ticker"`
-	Price             float64 `json:"price"`
-	SharesOutstanding float64 `json:"shares_outstanding"`
+	Ticker            string          `json:"ticker"`
+	Price             decimal.Decimal `json:"price"`
+	SharesOutstanding decimal.Decimal `json:"shares_outstanding"`
 
 	// Financial data.
-	FreeCashFlow    float64 `json:"free_cash_flow"`
-	NetIncome       float64 `json:"net_income"`
-	EBIT            float64 `json:"ebit"`
-	EBITDA          float64 `json:"ebitda"`
-	InterestExpense float64 `json:"interest_expense"`
-	EPS             float64 `json:"eps"`
-	Dividend        float64 `json:"dividend"`
+	FreeCashFlow    decimal.Decimal `json:"free_cash_flow"`
+	NetIncome       decimal.Decimal `json:"net_income"`
+	EBIT            decimal.Decimal `json:"ebit"`
+	EBITDA          decimal.Decimal `json:"ebitda"`
+	InterestExpense decimal.Decimal `json:"interest_expense"`
+	EPS             decimal.Decimal `json:"eps"`
+	Dividend        decimal.Decimal `json:"dividend"`
 
 	// Balance data.
-	TotalDebt       float64 `json:"total_debt"`
-	Cash            float64 `json:"cash"`
-	NetDebt         float64 `json:"net_debt"`
-	BVPS            float64 `json:"bvps"`
-	InvestedCapital float64 `json:"invested_capital"`
+	TotalDebt       decimal.Decimal `json:"total_debt"`
+	Cash            decimal.Decimal `json:"cash"`
+	NetDebt         decimal.Decimal `json:"net_debt"`
+	BVPS            decimal.Decimal `json:"bvps"`
+	InvestedCapital decimal.Decimal `json:"invested_capital"`
 }

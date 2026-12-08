@@ -1,7 +1,11 @@
 // Package valuation includes all calculation methods to support a financial analysis of a company.
 package valuation
 
-import "git.sr.ht/~laruibasar/stock-agent/pkg/models"
+import (
+	decimal "github.com/alpacahq/alpacadecimal"
+
+	"git.sr.ht/~laruibasar/stock-agent/pkg/models"
+)
 
 const (
 	discountRate = 0.10
@@ -52,23 +56,23 @@ func RunAnalysis(
 	}
 
 	baseOpts := DCFOpts{
-		DiscountRate:       discountRate,
-		GrowthRate:         baseGrowth,
-		GrowthTerminalRate: terminalRate,
+		DiscountRate:       decimal.NewFromFloat(discountRate),
+		GrowthRate:         decimal.NewFromFloat(baseGrowth),
+		GrowthTerminalRate: decimal.NewFromFloat(terminalRate),
 	}
 	base := CalculateDCF(dcfInput, baseOpts)
 
 	conservativeOpts := DCFOpts{
-		DiscountRate:       discountRate,
-		GrowthRate:         conservativeGrowth,
-		GrowthTerminalRate: terminalRate,
+		DiscountRate:       decimal.NewFromFloat(discountRate),
+		GrowthRate:         decimal.NewFromFloat(conservativeGrowth),
+		GrowthTerminalRate: decimal.NewFromFloat(terminalRate),
 	}
 	conservative := CalculateDCF(dcfInput, conservativeOpts)
 
 	optimisticOpts := DCFOpts{
-		DiscountRate:       discountRate,
-		GrowthRate:         optimisticGrowth,
-		GrowthTerminalRate: terminalRate,
+		DiscountRate:       decimal.NewFromFloat(discountRate),
+		GrowthRate:         decimal.NewFromFloat(optimisticGrowth),
+		GrowthTerminalRate: decimal.NewFromFloat(terminalRate),
 	}
 	optimistic := CalculateDCF(dcfInput, optimisticOpts)
 

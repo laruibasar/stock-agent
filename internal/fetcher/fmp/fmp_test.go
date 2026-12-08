@@ -9,6 +9,7 @@ import (
 	"os"
 	"testing"
 
+	decimal "github.com/alpacahq/alpacadecimal"
 	"github.com/google/go-cmp/cmp"
 
 	"git.sr.ht/~laruibasar/stock-agent/internal/fetcher"
@@ -43,39 +44,39 @@ func TestFetchIncomeStatement(t *testing.T) {
 			expectedResponse: []IncomeStatement{
 				{
 					Date:            "2026-06-27",
-					EBIT:            35695000000,
-					EBITDA:          39015000000,
-					EPS:             2.04,
-					InterestExp:     0,
-					NetIncome:       29789000000,
-					OperatingIncome: 35695000000,
+					EBIT:            decimal.NewFromInt(35695000000),
+					EBITDA:          decimal.NewFromInt(39015000000),
+					EPS:             decimal.NewFromFloat(2.04),
+					InterestExp:     decimal.NewFromInt(0),
+					NetIncome:       decimal.NewFromInt(29789000000),
+					OperatingIncome: decimal.NewFromInt(35695000000),
 				},
 				{
 					Date:            "2026-03-28",
-					EBIT:            35833000000,
-					EBITDA:          39324000000,
-					EPS:             2.02,
-					InterestExp:     0,
-					NetIncome:       29578000000,
-					OperatingIncome: 35885000000,
+					EBIT:            decimal.NewFromInt(35833000000),
+					EBITDA:          decimal.NewFromInt(39324000000),
+					EPS:             decimal.NewFromFloat(2.02),
+					InterestExp:     decimal.NewFromInt(0),
+					NetIncome:       decimal.NewFromInt(29578000000),
+					OperatingIncome: decimal.NewFromInt(35885000000),
 				},
 				{
 					Date:            "2025-12-27",
-					EBIT:            51002000000,
-					EBITDA:          54216000000,
-					EPS:             2.85,
-					InterestExp:     0,
-					NetIncome:       42097000000,
-					OperatingIncome: 50852000000,
+					EBIT:            decimal.NewFromInt(51002000000),
+					EBITDA:          decimal.NewFromInt(54216000000),
+					EPS:             decimal.NewFromFloat(2.85),
+					InterestExp:     decimal.NewFromInt(0),
+					NetIncome:       decimal.NewFromInt(42097000000),
+					OperatingIncome: decimal.NewFromInt(50852000000),
 				},
 				{
 					Date:            "2025-09-27",
-					EBIT:            32804000000,
-					EBITDA:          35931000000,
-					EPS:             1.85,
-					InterestExp:     0,
-					NetIncome:       27466000000,
-					OperatingIncome: 32427000000,
+					EBIT:            decimal.NewFromInt(32804000000),
+					EBITDA:          decimal.NewFromInt(35931000000),
+					EPS:             decimal.NewFromFloat(1.85),
+					InterestExp:     decimal.NewFromInt(0),
+					NetIncome:       decimal.NewFromInt(27466000000),
+					OperatingIncome: decimal.NewFromInt(32427000000),
 				},
 			},
 		},
@@ -146,11 +147,11 @@ func TestFetchBalanceStatement(t *testing.T) {
 			expectedResponse: []BalanceStatement{
 				{
 					Date:                    "2026-06-27",
-					CashAndEquiv:            39544000000,
-					TotalAssets:             383266000000,
-					TotalDebt:               84307000000,
-					TotalLiabilities:        275746000000,
-					TotalStockholdersEquity: 107520000000,
+					CashAndEquiv:            decimal.NewFromInt(39544000000),
+					TotalAssets:             decimal.NewFromInt(383266000000),
+					TotalDebt:               decimal.NewFromInt(84307000000),
+					TotalLiabilities:        decimal.NewFromInt(275746000000),
+					TotalStockholdersEquity: decimal.NewFromInt(107520000000),
 				},
 			},
 		},
@@ -221,31 +222,31 @@ func TestFetchCashFlowStatement(t *testing.T) {
 			expectedResponse: []CashFlowStatement{
 				{
 					Date:              "2026-06-27",
-					CapitalExp:        -2455000000,
-					FreeCashFlow:      31914000000,
-					Dividend:          -4035000000,
-					OperatingCashFlow: 34369000000,
+					CapitalExp:        decimal.NewFromInt(-2455000000),
+					FreeCashFlow:      decimal.NewFromInt(31914000000),
+					Dividend:          decimal.NewFromInt(-4035000000),
+					OperatingCashFlow: decimal.NewFromInt(34369000000),
 				},
 				{
 					Date:              "2026-03-28",
-					CapitalExp:        -1971000000,
-					FreeCashFlow:      26731000000,
-					Dividend:          -3822000000,
-					OperatingCashFlow: 28702000000,
+					CapitalExp:        decimal.NewFromInt(-1971000000),
+					FreeCashFlow:      decimal.NewFromInt(26731000000),
+					Dividend:          decimal.NewFromInt(-3822000000),
+					OperatingCashFlow: decimal.NewFromInt(28702000000),
 				},
 				{
 					Date:              "2025-12-27",
-					CapitalExp:        -2373000000,
-					FreeCashFlow:      51552000000,
-					Dividend:          -3921000000,
-					OperatingCashFlow: 53925000000,
+					CapitalExp:        decimal.NewFromInt(-2373000000),
+					FreeCashFlow:      decimal.NewFromInt(51552000000),
+					Dividend:          decimal.NewFromInt(-3921000000),
+					OperatingCashFlow: decimal.NewFromInt(53925000000),
 				},
 				{
 					Date:              "2025-09-27",
-					CapitalExp:        -3242000000,
-					FreeCashFlow:      26486000000,
-					Dividend:          -3862000000,
-					OperatingCashFlow: 29728000000,
+					CapitalExp:        decimal.NewFromInt(-3242000000),
+					FreeCashFlow:      decimal.NewFromInt(26486000000),
+					Dividend:          decimal.NewFromInt(-3862000000),
+					OperatingCashFlow: decimal.NewFromInt(29728000000),
 				},
 			},
 		},
@@ -317,9 +318,9 @@ func TestFetchProfile(t *testing.T) {
 				{
 					Ticker:       "AAPL",
 					ISIN:         "US0378331005",
-					MarketCap:    4990029201000,
-					Price:        339.75,
-					LastDividend: 1.06,
+					MarketCap:    decimal.NewFromInt(4990029201000),
+					Price:        decimal.NewFromFloat(339.75),
+					LastDividend: decimal.NewFromFloat(1.06),
 				},
 			},
 		},
@@ -388,8 +389,8 @@ func TestFletchSharesFloat(t *testing.T) {
 			status:        http.StatusOK,
 			expectedError: nil,
 			expectedResponse: ShareFloat{
-				FloatShares:       14576491739,
-				OutstandingShares: 14594180000,
+				FloatShares:       decimal.NewFromInt(14576491739),
+				OutstandingShares: decimal.NewFromInt(14594180000),
 			},
 		},
 		{
@@ -432,7 +433,7 @@ func TestFletchSharesFloat(t *testing.T) {
 			}
 
 			if diff := cmp.Diff(test.expectedResponse, probe[0]); diff != "" {
-				t.Fatalf("test \"%s\" failed with wrong values for float: %.0f and outstanding: %.0f", test.name, probe[0].FloatShares, probe[0].OutstandingShares)
+				t.Fatalf("test \"%s\" failed with wrong values for float: %s and outstanding: %s", test.name, probe[0].FloatShares.StringFixed(0), probe[0].OutstandingShares.StringFixed(0))
 			}
 		})
 	}

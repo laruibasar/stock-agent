@@ -7,6 +7,8 @@ import (
 	"log"
 	"os"
 
+	decimal "github.com/alpacahq/alpacadecimal"
+
 	"git.sr.ht/~laruibasar/stock-agent/internal/agent"
 	llmgemini "git.sr.ht/~laruibasar/stock-agent/internal/agent/llm-gemini"
 	"git.sr.ht/~laruibasar/stock-agent/internal/fetcher/fmp"
@@ -57,7 +59,9 @@ func main() {
 
 	agent := agent.NewAgent(fmpFetcher, geminiClient)
 
-	output, err := agent.RunAnalysis(ctx, *ticker, *margin)
+	marginRate := decimal.NewFromFloat(*margin)
+
+	output, err := agent.RunAnalysis(ctx, *ticker, marginRate)
 	if err != nil {
 		log.Fatalf("failed to run agent for %s: %s", *ticker, err.Error())
 	}
